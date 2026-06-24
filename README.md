@@ -1,9 +1,9 @@
-# harness
+# agentic harness
 
 **An enforced, stateful agentic delivery workflow for [Claude Code](https://claude.com/claude-code).**
 
-Most AI-workflow plugins are *suggestions* — a skill describes the right process and
-hopes the model follows it. `harness` adds the missing piece: **hooks that actually
+Most AI-workflow plugins are _suggestions_ — a skill describes the right process and
+hopes the model follows it. `agentic harness` adds the missing piece: **hooks that actually
 block commits and PRs until each gate passes.** You satisfy the gate, or you bypass it
 on purpose. No silent skipping.
 
@@ -24,41 +24,43 @@ idle ──/start-work──▶ planned ──▶ implementing ──/pre-pr─�
 
 State is tracked per-project in `.claude/.harness-state.json`. Three layers enforce it:
 
-| Layer | Mechanism | Role |
-|---|---|---|
-| **Hooks** | `PreToolUse(Bash)` | The teeth. Blocks `git commit` until verified, `gh pr create` until ready-for-review, and `git push` to `main`/`master` always. |
-| **Commands** | `/start-work` `/pre-pr` `/end-work` `/check-workflow` | Run the gate, then advance state. |
-| **Skill** | `harness-orchestrate` | The contract: phase machine + which skill implements each gate + project-overlay loading. |
+| Layer        | Mechanism                                             | Role                                                                                                                            |
+| ------------ | ----------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| **Hooks**    | `PreToolUse(Bash)`                                    | The teeth. Blocks `git commit` until verified, `gh pr create` until ready-for-review, and `git push` to `main`/`master` always. |
+| **Commands** | `/start-work` `/pre-pr` `/end-work` `/check-workflow` | Run the gate, then advance state.                                                                                               |
+| **Skill**    | `harness-orchestrate`                                 | The contract: phase machine + which skill implements each gate + project-overlay loading.                                       |
 
 ### Gate → skill map
 
-| Gate | Requires | Delegates to | Command |
-|---|---|---|---|
-| Stop-the-Line | Acceptance Criteria + Definition of Done | `superpowers:brainstorming` → `writing-plans` | `/start-work <ticket>` |
-| Implementation | code written test-first | `superpowers:test-driven-development`, `executing-plans` | *(during work)* |
-| Verify | build/tests/linters pass with evidence | `superpowers:verification-before-completion` | `/pre-pr` |
-| Review | review clean, feedback addressed | `superpowers:requesting-code-review`, `receiving-code-review` | `/pre-pr` |
-| Integrate | branch finished, PR opened (human merges) | `superpowers:finishing-a-development-branch` | `/end-work` |
+| Gate           | Requires                                  | Delegates to                                                  | Command                |
+| -------------- | ----------------------------------------- | ------------------------------------------------------------- | ---------------------- |
+| Stop-the-Line  | Acceptance Criteria + Definition of Done  | `superpowers:brainstorming` → `writing-plans`                 | `/start-work <ticket>` |
+| Implementation | code written test-first                   | `superpowers:test-driven-development`, `executing-plans`      | _(during work)_        |
+| Verify         | build/tests/linters pass with evidence    | `superpowers:verification-before-completion`                  | `/pre-pr`              |
+| Review         | review clean, feedback addressed          | `superpowers:requesting-code-review`, `receiving-code-review` | `/pre-pr`              |
+| Integrate      | branch finished, PR opened (human merges) | `superpowers:finishing-a-development-branch`                  | `/end-work`            |
 
 ---
 
 ## Install
 
 ```bash
-claude plugin marketplace add anikrauth/harness     # or a local path to this repo
-claude plugin install harness@harness
+claude plugin marketplace add anikrauth/agentic-harness     # or a local path to this repo
+claude plugin install agentic-harness@agentic-harness
 ```
 
 > **Heads up — global blast radius.** Once installed, the commit gate applies in
 > **every** repo: commits are blocked until the verify gate passes. That's the point
 > (real enforcement, not a suggestion), but know it going in. Two escape valves:
+>
 > - `HARNESS_BYPASS=1` in the environment lets any single gated action through.
-> - `claude plugin uninstall harness@harness` removes it entirely.
+> - `claude plugin uninstall agentic-harness@agentic-harness` removes it entirely.
 
 ### Requirements
+
 - Claude Code with plugin support.
 - `python3` on `PATH` (used by the hook + state CLI; ships with macOS and most Linux).
-- The [superpowers](https://github.com/obra/superpowers) plugin, for the skills each gate delegates to. `harness` still runs without it — the gates just won't have a skill to call.
+- The [superpowers](https://github.com/obra/superpowers) plugin, for the skills each gate delegates to. `agentic harness` still runs without it — the gates just won't have a skill to call.
 
 ---
 
