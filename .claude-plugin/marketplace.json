@@ -1,0 +1,16 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "harness",
+  "description": "Enforced, stateful agentic delivery workflow built on superpowers. Gates + hooks that block commits/PRs until each gate passes.",
+  "owner": {
+    "name": "anikrauth"
+  },
+  "plugins": [
+    {
+      "name": "harness",
+      "description": "Sequences delivery gates, tracks per-project state, blocks commits/PRs via PreToolUse hooks until gates pass.",
+      "source": "./",
+      "category": "workflow"
+    }
+  ]
+}

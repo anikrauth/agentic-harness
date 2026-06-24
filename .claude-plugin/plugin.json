@@ -1,0 +1,9 @@
+{
+  "name": "harness",
+  "version": "0.1.0",
+  "description": "Enforced, stateful agentic delivery workflow. Sequences gates (Stop-the-Line -> Implementation -> Verify -> Review -> Integrate), tracks per-project state, and uses PreToolUse hooks to block commits/PRs until gates pass. Delegates each gate to the matching superpowers skill; loads an optional per-project overlay checklist.",
+  "author": {
+    "name": "anikrauth"
+  },
+  "license": "MIT"
+}

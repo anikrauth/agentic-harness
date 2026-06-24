@@ -1,0 +1,9 @@
+# Python
+__pycache__/
+*.pyc
+
+# Harness runtime state (per-project, never committed to the plugin repo)
+.claude/.harness-state.json
+
+# OS
+.DS_Store
